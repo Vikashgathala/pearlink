@@ -1,0 +1,29 @@
+syntax = "proto3";
+package pearlink.ssh;
+
+option java_package = "com.pearlink.app.proto";
+option java_multiple_files = true;
+
+message SSHKeyPair {
+  bytes private_key = 1;
+  bytes public_key = 2;
+  string key_type = 3;
+  string fingerprint = 4;
+  int64 created_timestamp = 5;
+}
+
+message SSHConnectionInfo {
+  string host = 1;
+  int32 port = 2;
+  string username = 3;
+  SSHKeyPair key_pair = 4;
+  bytes host_key_fingerprint = 5;
+}
+
+message SSHSessionConfig {
+  int32 keepalive_interval_seconds = 1;
+  int32 connection_timeout_seconds = 2;
+  string terminal_type = 3;
+  int32 terminal_width = 4;
+  int32 terminal_height = 5;
+}

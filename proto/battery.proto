@@ -1,0 +1,43 @@
+syntax = "proto3";
+package pearlink.battery;
+
+option java_package = "com.pearlink.app.proto";
+option java_multiple_files = true;
+
+service BatteryService {
+  rpc StreamBatteryInfo(BatteryStreamRequest) returns (stream BatteryUpdate);
+}
+
+message BatteryStreamRequest {
+  string device_id = 1;
+  int32 update_interval_seconds = 2;
+}
+
+message BatteryUpdate {
+  int32 level = 1;
+  bool is_charging = 2;
+  ChargeType charge_type = 3;
+  float temperature = 4;
+  int64 estimated_remaining_ms = 5;
+  int32 voltage_mv = 6;
+  int32 current_ma = 7;
+  BatteryHealth health = 8;
+  int64 timestamp = 9;
+}
+
+enum ChargeType {
+  CHARGE_NONE = 0;
+  CHARGE_USB = 1;
+  CHARGE_AC = 2;
+  CHARGE_WIRELESS = 3;
+  CHARGE_DOCK = 4;
+}
+
+enum BatteryHealth {
+  HEALTH_UNKNOWN = 0;
+  HEALTH_GOOD = 1;
+  HEALTH_OVERHEAT = 2;
+  HEALTH_DEAD = 3;
+  HEALTH_OVER_VOLTAGE = 4;
+  HEALTH_COLD = 5;
+}

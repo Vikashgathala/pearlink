@@ -1,0 +1,25 @@
+R_DEF: Internal format may change without notice
+local
+array com_google_android_gms_fonts_certs
+array com_google_android_gms_fonts_certs_dev
+array com_google_android_gms_fonts_certs_prod
+color dark_background
+color dark_surface
+color pear_emerald
+color pear_lime
+color status_connected
+color status_disconnected
+color text_primary
+drawable ic_launcher_foreground
+mipmap ic_launcher
+mipmap ic_launcher_round
+string app_name
+string grpc_default_host
+string grpc_default_port
+string notification_channel_calls
+string notification_channel_notifications
+string notification_channel_service
+style Theme.PearLink
+xml backup_rules
+xml data_extraction_rules
+xml network_security_config

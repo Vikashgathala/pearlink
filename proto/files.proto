@@ -1,0 +1,155 @@
+syntax = "proto3";
+package pearlink.files;
+
+option java_package = "com.pearlink.app.proto";
+option java_multiple_files = true;
+
+service FileService {
+  rpc ListDirectory(ListDirectoryRequest) returns (ListDirectoryResponse);
+  rpc ReadFile(ReadFileRequest) returns (stream FileChunk);
+  rpc WriteFile(stream FileChunk) returns (WriteFileResponse);
+  rpc DeleteFile(DeleteFileRequest) returns (DeleteFileResponse);
+  rpc MoveFile(MoveFileRequest) returns (MoveFileResponse);
+  rpc CreateDirectory(CreateDirectoryRequest) returns (CreateDirectoryResponse);
+  rpc GetFileInfo(GetFileInfoRequest) returns (FileInfo);
+  rpc WatchDirectory(WatchDirectoryRequest) returns (stream FileEvent);
+  rpc FileChannel(stream FileChannelMessage) returns (stream FileChannelMessage);
+}
+
+message FileInfo {
+  string name = 1;
+  string path = 2;
+  int64 size = 3;
+  bool is_directory = 4;
+  int64 created_timestamp = 5;
+  int64 modified_timestamp = 6;
+  int64 accessed_timestamp = 7;
+  string mime_type = 8;
+  int32 permissions = 9;
+  bytes thumbnail = 10;
+  string owner = 11;
+  bool is_symlink = 12;
+  string symlink_target = 13;
+  bool is_hidden = 14;
+}
+
+message FileChunk {
+  string file_path = 1;
+  bytes data = 2;
+  int64 offset = 3;
+  int64 total_size = 4;
+  bool is_last = 5;
+  string checksum = 6;
+  int32 sequence = 7;
+}
+
+message ListDirectoryRequest {
+  string path = 1;
+  bool include_hidden = 2;
+  string sort_by = 3;
+  bool ascending = 4;
+  int32 page_size = 5;
+  string page_token = 6;
+}
+
+message ListDirectoryResponse {
+  repeated FileInfo files = 1;
+  string next_page_token = 2;
+  int32 total_count = 3;
+  string current_path = 4;
+}
+
+message ReadFileRequest {
+  string path = 1;
+  int64 offset = 2;
+  int64 length = 3;
+  int32 chunk_size = 4;
+}
+
+message WriteFileResponse {
+  bool success = 1;
+  string error_message = 2;
+  int64 bytes_written = 3;
+  string checksum = 4;
+}
+
+message DeleteFileRequest {
+  string path = 1;
+  bool recursive = 2;
+}
+
+message DeleteFileResponse {
+  bool success = 1;
+  string error_message = 2;
+}
+
+message MoveFileRequest {
+  string source_path = 1;
+  string destination_path = 2;
+  bool overwrite = 3;
+}
+
+message MoveFileResponse {
+  bool success = 1;
+  string error_message = 2;
+}
+
+message CreateDirectoryRequest {
+  string path = 1;
+  bool create_parents = 2;
+}
+
+message CreateDirectoryResponse {
+  bool success = 1;
+  string error_message = 2;
+}
+
+message GetFileInfoRequest {
+  string path = 1;
+}
+
+message WatchDirectoryRequest {
+  string path = 1;
+  bool recursive = 2;
+}
+
+message FileEvent {
+  string path = 1;
+  FileEventType event_type = 2;
+  FileInfo file_info = 3;
+  int64 timestamp = 4;
+}
+
+enum FileEventType {
+  FILE_EVENT_UNKNOWN = 0;
+  FILE_CREATED = 1;
+  FILE_MODIFIED = 2;
+  FILE_DELETED = 3;
+  FILE_MOVED = 4;
+  FILE_RENAMED = 5;
+}
+
+message FileChannelMessage {
+  string request_id = 1;
+  oneof payload {
+    ListDirectoryRequest list_request = 2;
+    ListDirectoryResponse list_response = 3;
+    ReadFileRequest read_request = 4;
+    FileChunk file_chunk = 5;
+    WriteFileResponse write_response = 6;
+    DeleteFileRequest delete_request = 7;
+    DeleteFileResponse delete_response = 8;
+    GetFileInfoRequest info_request = 9;
+    FileInfo info_response = 10;
+    CreateDirectoryRequest mkdir_request = 11;
+    CreateDirectoryResponse mkdir_response = 12;
+    MoveFileRequest move_request = 13;
+    MoveFileResponse move_response = 14;
+    FileError error = 15;
+  }
+}
+
+message FileError {
+  int32 code = 1;
+  string message = 2;
+}

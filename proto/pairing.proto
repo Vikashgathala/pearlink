@@ -1,0 +1,118 @@
+syntax = "proto3";
+package pearlink.pairing;
+
+option java_package = "com.pearlink.app.proto";
+option java_multiple_files = true;
+
+service PairingService {
+  rpc InitiatePairing(PairingRequest) returns (PairingChallenge);
+  rpc CompletePairing(PairingChallengeResponse) returns (PairingResult);
+  rpc RegisterDevice(RegisterDeviceRequest) returns (PairingResult);
+  rpc Heartbeat(HeartbeatRequest) returns (HeartbeatResponse);
+}
+
+message RegisterDeviceRequest {
+  string auth_token = 1;
+  string device_name = 2;
+  string device_id = 3;
+  string android_id = 4;
+  string platform_version = 5;
+  DeviceCapabilities capabilities = 6;
+}
+
+message DeviceCapabilities {
+  bool supports_notifications = 1;
+  bool supports_calls = 2;
+  bool supports_clipboard = 3;
+  bool supports_mirroring = 4;
+  bool supports_files = 5;
+  bool supports_ssh = 6;
+  bool supports_battery = 7;
+}
+
+message PairingRequest {
+  string device_name = 1;
+  string android_id = 2;
+  string auth_token = 3;
+  bytes client_csr = 4;
+  string wg_public_key = 5;
+  DeviceCapabilities capabilities = 6;
+  string device_model = 7;
+  string android_version = 8;
+}
+
+message PairingChallenge {
+  string challenge_id = 1;
+  bytes challenge_nonce = 2;
+  string server_name = 3;
+  bool requires_approval = 4;
+}
+
+message PairingChallengeResponse {
+  string challenge_id = 1;
+  bytes signed_nonce = 2;
+  string auth_token = 3;
+}
+
+message WireGuardConfig {
+  string client_private_key = 1;
+  string client_address = 2;
+  string server_public_key = 3;
+  string server_endpoint = 4;
+  string allowed_ips = 5;
+  int32 listen_port = 6;
+  string dns = 7;
+  int32 persistent_keepalive = 8;
+}
+
+message SSHConfig {
+  bytes private_key = 1;
+  bytes public_key = 2;
+  string server_user = 3;
+  string server_host = 4;
+  int32 server_port = 5;
+  bytes host_key_fingerprint = 6;
+}
+
+message ServerEndpoints {
+  string grpc_host = 1;
+  int32 grpc_port = 2;
+  string ws_host = 3;
+  int32 ws_port = 4;
+  repeated string lan_ips = 5;
+  string wireguard_ip = 6;
+}
+
+message PairingResult {
+  bool success = 1;
+  string error_message = 2;
+  bytes signed_client_cert = 3;
+  bytes ca_cert = 4;
+  WireGuardConfig wg_config = 5;
+  SSHConfig ssh_config = 6;
+  ServerEndpoints endpoints = 7;
+  string device_id = 8;
+  bytes client_key = 9;
+}
+
+message BatteryInfo {
+  int32 level = 1;
+  bool is_charging = 2;
+  string charge_type = 3;
+  float temperature = 4;
+  int64 estimated_remaining_ms = 5;
+}
+
+message HeartbeatRequest {
+  string device_id = 1;
+  int64 timestamp = 2;
+  BatteryInfo battery = 3;
+  string connection_type = 4;
+  int64 uptime_ms = 5;
+}
+
+message HeartbeatResponse {
+  bool acknowledged = 1;
+  int64 server_timestamp = 2;
+  int64 next_heartbeat_ms = 3;
+}

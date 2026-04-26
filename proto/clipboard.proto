@@ -1,0 +1,25 @@
+syntax = "proto3";
+package pearlink.clipboard;
+
+option java_package = "com.pearlink.app.proto";
+option java_multiple_files = true;
+
+service ClipboardService {
+  rpc SyncClipboard(stream ClipboardContent) returns (stream ClipboardContent);
+}
+
+message ClipboardContent {
+  string text = 1;
+  bytes image_data = 2;
+  string mime_type = 3;
+  int64 timestamp = 4;
+  ClipboardSource source = 5;
+  string device_id = 6;
+  string checksum = 7;
+}
+
+enum ClipboardSource {
+  SOURCE_UNKNOWN = 0;
+  SOURCE_LINUX = 1;
+  SOURCE_ANDROID = 2;
+}

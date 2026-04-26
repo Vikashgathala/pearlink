@@ -1,0 +1,123 @@
+syntax = "proto3";
+package pearlink.mirroring;
+
+option java_package = "com.pearlink.app.proto";
+option java_multiple_files = true;
+
+service MirroringService {
+  rpc StartMirroring(StartMirroringRequest) returns (StartMirroringResponse);
+  rpc StopMirroring(StopMirroringRequest) returns (StopMirroringResponse);
+  rpc VideoStream(VideoStreamRequest) returns (stream VideoFrame);
+  rpc SendInputEvent(stream InputEvent) returns (stream InputEventResponse);
+  rpc GetScreenInfo(ScreenInfoRequest) returns (ScreenInfo);
+}
+
+message StartMirroringRequest {
+  string device_id = 1;
+  MirroringQuality quality = 2;
+  int32 max_fps = 3;
+}
+
+message StartMirroringResponse {
+  bool success = 1;
+  string error_message = 2;
+  ScreenInfo screen_info = 3;
+  string session_id = 4;
+}
+
+message StopMirroringRequest {
+  string session_id = 1;
+}
+
+message StopMirroringResponse {
+  bool success = 1;
+}
+
+message VideoStreamRequest {
+  string session_id = 1;
+}
+
+enum MirroringQuality {
+  QUALITY_AUTO = 0;
+  QUALITY_LOW = 1;
+  QUALITY_MEDIUM = 2;
+  QUALITY_HIGH = 3;
+  QUALITY_ULTRA = 4;
+}
+
+message VideoFrame {
+  bytes data = 1;
+  int64 timestamp = 2;
+  bool is_keyframe = 3;
+  int32 width = 4;
+  int32 height = 5;
+  VideoCodec codec = 6;
+  int32 frame_number = 7;
+  int32 rotation = 8;
+}
+
+enum VideoCodec {
+  CODEC_H264 = 0;
+  CODEC_H265 = 1;
+  CODEC_VP9 = 2;
+}
+
+message InputEvent {
+  string session_id = 1;
+  int64 timestamp = 2;
+  oneof event {
+    TouchEvent touch = 3;
+    KeyEvent key = 4;
+    ScrollEvent scroll = 5;
+  }
+}
+
+message TouchEvent {
+  TouchAction action = 1;
+  float x = 2;
+  float y = 3;
+  int32 pointer_id = 4;
+  float pressure = 5;
+}
+
+enum TouchAction {
+  TOUCH_DOWN = 0;
+  TOUCH_UP = 1;
+  TOUCH_MOVE = 2;
+  TOUCH_CANCEL = 3;
+}
+
+message KeyEvent {
+  int32 key_code = 1;
+  KeyAction action = 2;
+  int32 meta_state = 3;
+}
+
+enum KeyAction {
+  KEY_DOWN = 0;
+  KEY_UP = 1;
+}
+
+message ScrollEvent {
+  float x = 1;
+  float y = 2;
+  float delta_x = 3;
+  float delta_y = 4;
+}
+
+message InputEventResponse {
+  bool success = 1;
+  string error_message = 2;
+}
+
+message ScreenInfoRequest {
+  string device_id = 1;
+}
+
+message ScreenInfo {
+  int32 width = 1;
+  int32 height = 2;
+  int32 density = 3;
+  int32 rotation = 4;
+  float refresh_rate = 5;
+}

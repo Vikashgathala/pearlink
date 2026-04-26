@@ -1,0 +1,84 @@
+syntax = "proto3";
+package pearlink.calls;
+
+option java_package = "com.pearlink.app.proto";
+option java_multiple_files = true;
+
+service CallService {
+  rpc StreamCallEvents(CallStreamRequest) returns (stream CallEvent);
+  rpc AnswerCall(AnswerCallRequest) returns (CallActionResponse);
+  rpc RejectCall(RejectCallRequest) returns (CallActionResponse);
+  rpc EndCall(EndCallRequest) returns (CallActionResponse);
+  rpc DialNumber(DialNumberRequest) returns (CallActionResponse);
+  rpc AudioStream(stream AudioChunk) returns (stream AudioChunk);
+  rpc SetMute(SetMuteRequest) returns (CallActionResponse);
+}
+
+message CallStreamRequest {
+  string device_id = 1;
+}
+
+message CallEvent {
+  string call_id = 1;
+  CallState state = 2;
+  string phone_number = 3;
+  string contact_name = 4;
+  bytes contact_photo = 5;
+  int64 duration_ms = 6;
+  CallDirection direction = 7;
+  int64 timestamp = 8;
+  string sim_slot = 9;
+}
+
+enum CallState {
+  CALL_STATE_UNKNOWN = 0;
+  CALL_RINGING = 1;
+  CALL_ACTIVE = 2;
+  CALL_HOLDING = 3;
+  CALL_ENDED = 4;
+  CALL_DIALING = 5;
+  CALL_DISCONNECTED = 6;
+}
+
+enum CallDirection {
+  DIRECTION_UNKNOWN = 0;
+  INCOMING = 1;
+  OUTGOING = 2;
+}
+
+message AnswerCallRequest {
+  string call_id = 1;
+}
+
+message RejectCallRequest {
+  string call_id = 1;
+  bool send_to_voicemail = 2;
+  string reject_message = 3;
+}
+
+message EndCallRequest {
+  string call_id = 1;
+}
+
+message DialNumberRequest {
+  string phone_number = 1;
+  string sim_slot = 2;
+}
+
+message CallActionResponse {
+  bool success = 1;
+  string error_message = 2;
+}
+
+message AudioChunk {
+  bytes opus_data = 1;
+  int64 timestamp = 2;
+  int32 sequence_number = 3;
+  int32 sample_rate = 4;
+  int32 channels = 5;
+  int32 frame_size = 6;
+}
+
+message SetMuteRequest {
+  bool muted = 1;
+}

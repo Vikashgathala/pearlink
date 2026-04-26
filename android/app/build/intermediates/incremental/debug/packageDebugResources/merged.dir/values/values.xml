@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="com_google_android_gms_fonts_certs">
+        <item>@array/com_google_android_gms_fonts_certs_dev</item>
+        <item>@array/com_google_android_gms_fonts_certs_prod</item>
+    </array>
+    <string-array name="com_google_android_gms_fonts_certs_dev">
+        <item>
+            MIIEqDCCA5CgAwIBAgIJANWFuGx90071MA0GCSqGSIb3DQEBBAUAMIGUMQswCQYD
+            VQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4g
+            Vmlldzepkhsrlhihkjhkasdkajdh…
+        </item>
+    </string-array>
+    <string-array name="com_google_android_gms_fonts_certs_prod">
+        <item>
+            MIIEQzCCAyugAwIBAgIJAMLgh0ZkSjCNMA0GCSqGSIb3DQEBCwUAMHkxCzAJBgNV
+            BAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQHEw1Nb3VudGFpbiBW
+            aWV3MRQwEgYDVQQKEwtHb29nbGUgSW5j…
+        </item>
+    </string-array>
+    <color name="dark_background">#FF0A0E14</color>
+    <color name="dark_surface">#FF111820</color>
+    <color name="pear_emerald">#FF0D7C66</color>
+    <color name="pear_lime">#FFB5FF4D</color>
+    <color name="status_connected">#FF39FF14</color>
+    <color name="status_disconnected">#FFFF4444</color>
+    <color name="text_primary">#FFF0F0F0</color>
+    <string name="app_name">PearLink</string>
+    <string name="grpc_default_host">10.0.2.2</string>
+    <string name="grpc_default_port">9740</string>
+    <string name="notification_channel_calls">Phone Calls</string>
+    <string name="notification_channel_notifications">Phone Notifications</string>
+    <string name="notification_channel_service">PearLink Service</string>
+    <style name="Theme.PearLink" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/dark_background</item>
+        <item name="android:statusBarColor">@color/dark_background</item>
+        <item name="android:navigationBarColor">@color/dark_background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

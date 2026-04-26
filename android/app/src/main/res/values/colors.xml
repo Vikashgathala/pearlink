@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pear_emerald">#FF0D7C66</color>
+    <color name="pear_lime">#FFB5FF4D</color>
+    <color name="dark_background">#FF0A0E14</color>
+    <color name="dark_surface">#FF111820</color>
+    <color name="text_primary">#FFF0F0F0</color>
+    <color name="status_connected">#FF39FF14</color>
+    <color name="status_disconnected">#FFFF4444</color>
+</resources>

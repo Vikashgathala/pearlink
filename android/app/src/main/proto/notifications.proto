@@ -1,0 +1,91 @@
+syntax = "proto3";
+package pearlink.notifications;
+
+option java_package = "com.pearlink.app.proto";
+option java_multiple_files = true;
+
+service NotificationService {
+  rpc StreamNotifications(NotificationStreamRequest) returns (stream PhoneNotification);
+  rpc ReplyToNotification(NotificationReply) returns (NotificationReplyResponse);
+  rpc DismissNotification(DismissNotificationRequest) returns (DismissNotificationResponse);
+  rpc GetActiveNotifications(GetActiveNotificationsRequest) returns (GetActiveNotificationsResponse);
+}
+
+message NotificationStreamRequest {
+  string device_id = 1;
+  repeated string excluded_packages = 2;
+  bool include_ongoing = 3;
+}
+
+message ConversationMessage {
+  string sender = 1;
+  string text = 2;
+  int64 timestamp = 3;
+  bytes sender_icon = 4;
+}
+
+message NotificationAction {
+  string action_id = 1;
+  string title = 2;
+  bool is_reply_action = 3;
+  string reply_result_key = 4;
+}
+
+message PhoneNotification {
+  string id = 1;
+  string package_name = 2;
+  string app_name = 3;
+  string title = 4;
+  string text = 5;
+  string big_text = 6;
+  int64 timestamp = 7;
+  bytes icon_bytes = 8;
+  bytes large_icon_bytes = 9;
+  string category = 10;
+  int32 priority = 11;
+  bool has_reply = 12;
+  repeated NotificationAction actions = 13;
+  repeated ConversationMessage conversation_messages = 14;
+  bool is_group_summary = 15;
+  string group_key = 16;
+  bool is_ongoing = 17;
+  bool is_clearable = 18;
+  NotificationEventType event_type = 19;
+}
+
+enum NotificationEventType {
+  NOTIFICATION_UNKNOWN = 0;
+  NOTIFICATION_POSTED = 1;
+  NOTIFICATION_REMOVED = 2;
+  NOTIFICATION_UPDATED = 3;
+}
+
+message NotificationReply {
+  string notification_id = 1;
+  string action_id = 2;
+  string reply_text = 3;
+  string device_id = 4;
+}
+
+message NotificationReplyResponse {
+  bool success = 1;
+  string error_message = 2;
+}
+
+message DismissNotificationRequest {
+  string notification_id = 1;
+  string device_id = 2;
+}
+
+message DismissNotificationResponse {
+  bool success = 1;
+  string error_message = 2;
+}
+
+message GetActiveNotificationsRequest {
+  string device_id = 1;
+}
+
+message GetActiveNotificationsResponse {
+  repeated PhoneNotification notifications = 1;
+}
